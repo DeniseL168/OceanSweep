@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://0cdh6pk0mc7w"]
+
+[ext_resource type="Texture2D" uid="uid://b2v56kgpmk72r" path="res://assets/hook.png" id="2_8oely"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uwhk4"]
+radius = 82.251
+
+[node name="Hook" type="Node2D"]
+
+[node name="Hook" type="Sprite2D" parent="."]
+position = Vector2(601, 100)
+rotation = -4.71239
+scale = Vector2(0.827052, 1.02518)
+texture = ExtResource("2_8oely")
+offset = Vector2(-0.78, 0)
+
+[node name="HookArea2D" type="Area2D" parent="Hook"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hook/HookArea2D"]
+position = Vector2(530.682, 9.25909)
+shape = SubResource("CircleShape2D_uwhk4")
+
+[connection signal="body_entered" from="Hook/HookArea2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Hook/HookArea2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="mouse_entered" from="Hook/HookArea2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Hook/HookArea2D" to="." method="_on_area_2d_mouse_exited"]

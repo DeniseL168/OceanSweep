@@ -1,0 +1,203 @@
+[gd_scene load_steps=27 format=3 uid="uid://dbd3xta34gt36"]
+
+[ext_resource type="Texture2D" uid="uid://ct235t0kql0mu" path="res://assets/doctorsroom.png" id="1_530ef"]
+[ext_resource type="Texture2D" uid="uid://b3c0r40k51mw0" path="res://assets/cast1.png" id="2_foyco"]
+[ext_resource type="Texture2D" uid="uid://klb61dplec4s" path="res://assets/cast1a.png" id="3_2qjva"]
+[ext_resource type="Texture2D" uid="uid://b6460ulm0tt3u" path="res://assets/cast1c.png" id="4_dul3d"]
+[ext_resource type="Texture2D" uid="uid://26373dccetfm" path="res://assets/cast1b.png" id="5_w3ki4"]
+[ext_resource type="Texture2D" uid="uid://65ahsjg4rxe8" path="res://assets/table.png" id="6_lcq3j"]
+[ext_resource type="PackedScene" uid="uid://bw782y1jm0t5y" path="res://scenes/platform2b.tscn" id="7_63fsa"]
+[ext_resource type="PackedScene" uid="uid://m6nq7k1px58h" path="res://scenes/platform.tscn" id="8_kiya6"]
+[ext_resource type="PackedScene" uid="uid://b4m50vloqxc6r" path="res://scenes/heart.tscn" id="9_fdrd6"]
+[ext_resource type="PackedScene" uid="uid://dcak1ukg5gxt2" path="res://scenes/xray2.tscn" id="10_ossfd"]
+[ext_resource type="PackedScene" uid="uid://dis773fbthv7o" path="res://scenes/bandage.tscn" id="11_epvwu"]
+[ext_resource type="Texture2D" uid="uid://cg7jpwgx48s2w" path="res://assets/ColorRect.png" id="12_lejms"]
+[ext_resource type="Theme" uid="uid://dr7u6fx7ckgm8" path="res://assets/yes.tres" id="13_4sofb"]
+[ext_resource type="Script" path="res://scenes/yes2.gd" id="14_u4ee8"]
+[ext_resource type="Theme" uid="uid://dqw70rlfnvyjq" path="res://assets/no.tres" id="15_lkoey"]
+[ext_resource type="Script" path="res://scripts/no.gd" id="16_svj3w"]
+[ext_resource type="Texture2D" uid="uid://dtexdtlkeajru" path="res://assets/bg.png" id="17_k2tqv"]
+[ext_resource type="Texture2D" uid="uid://d2mm7jg2bhvm8" path="res://assets/congrats.png" id="18_ppo3r"]
+[ext_resource type="Theme" uid="uid://bqs4x1vmohxar" path="res://assets/home.tres" id="19_rc4cd"]
+[ext_resource type="Script" path="res://scripts/home.gd" id="20_14akw"]
+[ext_resource type="Script" path="res://scripts/x.gd" id="21_8esne"]
+[ext_resource type="Script" path="res://scripts/LineEdit.gd" id="22_k3yoy"]
+[ext_resource type="Script" path="res://scripts/name.gd" id="23_0an6o"]
+
+[sub_resource type="GDScript" id="GDScript_2hg7x"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_syu75"]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": ExtResource("2_foyco")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2qjva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dul3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_w3ki4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dul3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2qjva")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x083r"]
+radius = 228.75
+
+[node name="Player" type="CharacterBody2D" groups=["dropable"]]
+script = SubResource("GDScript_2hg7x")
+
+[node name="Doctorsroom" type="Sprite2D" parent="."]
+position = Vector2(578, 347)
+scale = Vector2(0.966499, 0.83693)
+texture = ExtResource("1_530ef")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(587, 364)
+scale = Vector2(0.618204, 0.552866)
+sprite_frames = SubResource("SpriteFrames_syu75")
+autoplay = "default"
+frame_progress = 0.201975
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(577, 415)
+scale = Vector2(1.06235, 1.04104)
+shape = SubResource("CircleShape2D_x083r")
+
+[node name="table" type="Sprite2D" parent="."]
+position = Vector2(595, 219)
+scale = Vector2(1.00157, 1.10152)
+texture = ExtResource("6_lcq3j")
+
+[node name="Platform2" parent="." instance=ExtResource("7_63fsa")]
+visible = false
+position = Vector2(119, 36)
+
+[node name="Platform" parent="." instance=ExtResource("8_kiya6")]
+visible = false
+position = Vector2(609, 400)
+
+[node name="Heart" parent="." instance=ExtResource("9_fdrd6")]
+position = Vector2(679, 242)
+
+[node name="Xray" parent="." instance=ExtResource("10_ossfd")]
+position = Vector2(517, 281)
+
+[node name="bandage" parent="." instance=ExtResource("11_epvwu")]
+position = Vector2(-248, 264)
+
+[node name="ColorRect" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(202.75, 137)
+scale = Vector2(0.522334, 0.331455)
+texture = ExtResource("12_lejms")
+
+[node name="yes" type="Button" parent="."]
+visible = false
+offset_left = 54.0
+offset_top = 147.0
+offset_right = 125.0
+offset_bottom = 178.0
+scale = Vector2(1.41, 1.41)
+theme = ExtResource("13_4sofb")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+script = ExtResource("14_u4ee8")
+
+[node name="no" type="Button" parent="."]
+visible = false
+offset_left = 246.0
+offset_top = 148.0
+offset_right = 323.0
+offset_bottom = 181.0
+scale = Vector2(1.33, 1.33)
+theme = ExtResource("15_lkoey")
+script = ExtResource("16_svj3w")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = 11.0
+offset_top = 65.0
+offset_right = 237.0
+offset_bottom = 114.0
+scale = Vector2(1.68, 1.68)
+text = "Do you want to sign the 
+cast?"
+horizontal_alignment = 1
+
+[node name="Bg" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(581, 350)
+scale = Vector2(0.944305, 0.848321)
+texture = ExtResource("17_k2tqv")
+
+[node name="Congrats" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(593, 322)
+scale = Vector2(0.772718, 0.690648)
+texture = ExtResource("18_ppo3r")
+
+[node name="Button" type="Button" parent="."]
+visible = false
+offset_left = 273.0
+offset_top = 479.0
+offset_right = 900.0
+offset_bottom = 618.0
+theme = ExtResource("19_rc4cd")
+script = ExtResource("20_14akw")
+
+[node name="Button2" type="Button" parent="."]
+visible = false
+offset_left = 209.0
+offset_top = 138.0
+offset_right = 257.0
+offset_bottom = 185.0
+text = "X"
+script = ExtResource("21_8esne")
+
+[node name="ColorRect2" type="Sprite2D" parent="."]
+position = Vector2(202.75, 194.063)
+scale = Vector2(0.522334, 0.565318)
+texture = ExtResource("12_lejms")
+
+[node name="LineEdit" type="LineEdit" parent="."]
+offset_left = 39.0
+offset_top = 131.0
+offset_right = 358.0
+offset_bottom = 185.0
+placeholder_text = "enter message"
+clear_button_enabled = true
+script = ExtResource("22_k3yoy")
+
+[node name="Button3" type="Button" parent="."]
+offset_left = 130.0
+offset_top = 260.0
+offset_right = 272.0
+offset_bottom = 304.0
+text = "Done"
+script = ExtResource("23_0an6o")
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 12.0
+offset_top = 78.0
+offset_right = 238.0
+offset_bottom = 127.0
+scale = Vector2(1.68, 1.68)
+text = "Enter your message!"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="yes" to="yes" method="_on_pressed"]
+[connection signal="pressed" from="no" to="no" method="_on_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]
+[connection signal="pressed" from="Button3" to="Button3" method="_on_pressed"]

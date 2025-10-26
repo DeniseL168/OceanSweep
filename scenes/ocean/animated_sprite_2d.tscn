@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://c5u5q2cuh4daf"]
+
+[ext_resource type="Texture2D" uid="uid://brxhp3tda4qd2" path="res://assets/patient1a.png" id="2_7filw"]
+[ext_resource type="Texture2D" uid="uid://db8phai5qehs0" path="res://assets/patient1b.png" id="4_cygm2"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fvk4f"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_x6x42"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_syu75"]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("CompressedTexture2D_fvk4f")
+}, {
+"duration": 0.9,
+"texture": ExtResource("2_7filw")
+}, {
+"duration": 0.9,
+"texture": SubResource("CompressedTexture2D_x6x42")
+}, {
+"duration": 0.9,
+"texture": ExtResource("4_cygm2")
+}, {
+"duration": 0.9,
+"texture": SubResource("CompressedTexture2D_x6x42")
+}, {
+"duration": 0.9,
+"texture": ExtResource("2_7filw")
+}, {
+"duration": 0.9,
+"texture": SubResource("CompressedTexture2D_x6x42")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D"]
+position = Vector2(570, 371)
+scale = Vector2(0.611834, 0.557891)
+sprite_frames = SubResource("SpriteFrames_syu75")
+autoplay = "default"
+frame_progress = 0.332785

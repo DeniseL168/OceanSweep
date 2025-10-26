@@ -1,0 +1,121 @@
+[gd_scene load_steps=19 format=3 uid="uid://dkmin536x58v0"]
+
+[ext_resource type="Texture2D" uid="uid://dg0y2eijngwou" path="res://assets/listbg.png" id="1_silek"]
+[ext_resource type="Script" path="res://scripts/list.gd" id="1_y4s0e"]
+[ext_resource type="Texture2D" uid="uid://dw5kpwey8vfx2" path="res://assets/list.png" id="2_on333"]
+[ext_resource type="Theme" uid="uid://dd1gqcniruhdh" path="res://assets/arrow2.tres" id="3_ova8w"]
+[ext_resource type="Script" path="res://scripts/next.gd" id="4_is7ad"]
+[ext_resource type="Texture2D" uid="uid://d1j4xpu8spstf" path="res://assets/list2.png" id="5_7hqe1"]
+[ext_resource type="Theme" uid="uid://bt1c6t2kxvaau" path="res://assets/arrow1.tres" id="5_nheou"]
+[ext_resource type="Texture2D" uid="uid://dgk3ct7u0xxti" path="res://assets/list3.png" id="6_3qn7k"]
+[ext_resource type="Script" path="res://scripts/arrow.gd" id="6_jknrm"]
+[ext_resource type="Texture2D" uid="uid://idsi8ngyhcoo" path="res://assets/list4.png" id="7_folao"]
+[ext_resource type="Texture2D" uid="uid://cqx58jwsem5pw" path="res://assets/list5.png" id="8_52x7e"]
+[ext_resource type="Texture2D" uid="uid://bm3aa1atnmhrh" path="res://assets/list6.png" id="9_3x5rg"]
+[ext_resource type="Texture2D" uid="uid://c4yqlpqhc0fgs" path="res://assets/list7.png" id="10_06itm"]
+[ext_resource type="Texture2D" uid="uid://dxwcluoydhwtd" path="res://assets/list8.png" id="11_vxk5c"]
+[ext_resource type="Texture2D" uid="uid://chk78u3yomygv" path="res://assets/list9.png" id="12_gu10y"]
+[ext_resource type="Texture2D" uid="uid://7sk86405cwa2" path="res://assets/list10.png" id="13_ylv2d"]
+[ext_resource type="Texture2D" uid="uid://c15hib7n6gosl" path="res://assets/sort.png" id="14_ftqe6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f0nmy"]
+radius = 228.75
+
+[node name="Player" type="CharacterBody2D" groups=["dropable"]]
+script = ExtResource("1_y4s0e")
+
+[node name="Listbg" type="Sprite2D" parent="."]
+position = Vector2(617.5, 367)
+scale = Vector2(1.08459, 1)
+texture = ExtResource("1_silek")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(121, 520)
+scale = Vector2(1.06235, 1.04104)
+shape = SubResource("CircleShape2D_f0nmy")
+
+[node name="List1" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(570, 262)
+scale = Vector2(0.838986, 0.73801)
+texture = ExtResource("2_on333")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 606.0
+offset_top = 466.0
+offset_right = 1040.0
+offset_bottom = 673.0
+theme = ExtResource("3_ova8w")
+script = ExtResource("4_is7ad")
+
+[node name="Button2" type="Button" parent="."]
+offset_left = 71.0
+offset_top = 466.0
+offset_right = 505.0
+offset_bottom = 673.0
+theme = ExtResource("5_nheou")
+script = ExtResource("6_jknrm")
+
+[node name="List2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(570, 262)
+scale = Vector2(0.884003, 0.758993)
+texture = ExtResource("5_7hqe1")
+
+[node name="List3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(570, 262)
+scale = Vector2(0.884003, 0.758993)
+texture = ExtResource("6_3qn7k")
+
+[node name="List4" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(570, 262)
+scale = Vector2(0.884003, 0.758993)
+texture = ExtResource("7_folao")
+
+[node name="List5" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(570, 262)
+scale = Vector2(0.884003, 0.758993)
+texture = ExtResource("8_52x7e")
+
+[node name="List6" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(570, 262)
+scale = Vector2(0.884003, 0.758993)
+texture = ExtResource("9_3x5rg")
+
+[node name="List7" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(570, 262)
+scale = Vector2(0.884003, 0.758993)
+texture = ExtResource("10_06itm")
+
+[node name="List8" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(570, 262)
+scale = Vector2(0.884003, 0.758993)
+texture = ExtResource("11_vxk5c")
+
+[node name="List9" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(570, 262)
+scale = Vector2(0.884003, 0.758993)
+texture = ExtResource("12_gu10y")
+
+[node name="List10" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(570, 262)
+scale = Vector2(0.884003, 0.758993)
+texture = ExtResource("13_ylv2d")
+
+[node name="Sort" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(534, 218)
+scale = Vector2(1.11223, 1.13549)
+texture = ExtResource("14_ftqe6")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]

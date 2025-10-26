@@ -1,0 +1,222 @@
+[gd_scene load_steps=22 format=3 uid="uid://jgfomrd7ofk"]
+
+[ext_resource type="Texture2D" uid="uid://b70lk2lgxum38" path="res://assets/bgg.png" id="1_mqkoy"]
+[ext_resource type="Shader" path="res://assets/scroll.gdshader" id="2_7r8qe"]
+[ext_resource type="Texture2D" uid="uid://cmwtfdbesyb58" path="res://assets/pattern.png" id="3_ava7s"]
+[ext_resource type="Texture2D" uid="uid://crja65v80px4y" path="res://assets/txt.png" id="4_r0bva"]
+[ext_resource type="Theme" uid="uid://dr7u6fx7ckgm8" path="res://assets/ok.tres" id="5_rsl7s"]
+[ext_resource type="Script" path="res://scripts/ok.gd" id="6_4ow3y"]
+[ext_resource type="Script" path="res://scripts/Button2.gd" id="6_sna0y"]
+[ext_resource type="Texture2D" uid="uid://er24eyo0wo2u" path="res://assets/timeup.png" id="7_tavd7"]
+[ext_resource type="Texture2D" uid="uid://cgvvvv0xyfgd7" path="res://assets/Yay.png" id="8_ofks1"]
+[ext_resource type="Texture2D" uid="uid://ctlm23pl0pmpc" path="res://assets/girl3.png" id="9_3wruw"]
+[ext_resource type="Texture2D" uid="uid://3xi1167cb54s" path="res://assets/girl.png" id="10_clxls"]
+[ext_resource type="Texture2D" uid="uid://pf4w30oxnxg7" path="res://assets/girl2.png" id="11_5nwdu"]
+[ext_resource type="Texture2D" uid="uid://c7j7104dl378e" path="res://assets/boy.png" id="12_6ee5x"]
+[ext_resource type="Theme" uid="uid://bqs4x1vmohxar" path="res://assets/home.tres" id="14_x2vpi"]
+[ext_resource type="Theme" uid="uid://bgls1iyquj4h6" path="res://assets/breakdown.tres" id="16_qbmpw"]
+[ext_resource type="Texture2D" uid="uid://byoerqrdgcouw" path="res://assets/happyturtle.png" id="17_3aluu"]
+[ext_resource type="Script" path="res://scripts/breakdown.gd" id="17_7dm35"]
+[ext_resource type="Texture2D" uid="uid://btrm8iy3ciblx" path="res://assets/happyfish.png" id="18_ifdjv"]
+
+[sub_resource type="GDScript" id="GDScript_dvpyn"]
+script/source = "extends Control
+@onready var score_label = $ScoreLabel
+@onready var score_label2 = $FinalScore
+
+func _ready():
+	if global.pause == 0:
+		await get_tree().create_timer(1.0).timeout
+		get_tree().change_scene_to_file(\"res://scenes/ocean/player.tscn\")
+	elif global.pause == 1:
+		await get_tree().create_timer(1.0).timeout
+		get_tree().change_scene_to_file(\"res://scenes/ocean/fishing.tscn\")
+	elif global.pause == 2:
+		get_node(\"Txt\").visible = true
+		get_node(\"Button\").visible = true
+	elif global.pause == 3:
+		get_node(\"Txt\").visible = false
+		get_node(\"Button\").visible = false
+		get_node(\"Timeup\").visible = true
+		get_node(\"ScoreLabel\").visible = true
+		score_label.text = \"Your Score: \" + str(global.score)
+		await get_tree().create_timer(2.0).timeout
+		get_tree().change_scene_to_file(\"res://scenes/ocean/list.tscn\")
+	elif global.pause == 4:
+			get_node(\"Yay\").visible = true
+			get_node(\"Happyfish\").visible = true
+			get_node(\"Happyturtle\").visible = true
+			get_node(\"Home\").visible = true
+			get_node(\"FinalScore\").visible = true
+			get_node(\"breakdown\").visible = true
+			get_node(\"Timeup\").visible = false
+			get_node(\"ScoreLabel\").visible = false
+			if global.gender > 0:
+				$girl.visible = true
+				$Boy.visible = false
+			else:
+				$girl.visible = false
+				$Boy.visible = true	
+			score_label2.text = \"Final Score: \" + str(global.score)
+
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8kpgb"]
+shader = ExtResource("2_7r8qe")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tfwve"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_3wruw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_clxls")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5nwdu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_clxls")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.5
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="pause" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -29.0
+offset_top = -13.0
+offset_right = 9.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_dvpyn")
+
+[node name="Bgg" type="Sprite2D" parent="."]
+position = Vector2(708.5, 353)
+scale = Vector2(1.18174, 1)
+texture = ExtResource("1_mqkoy")
+
+[node name="pattern" type="TextureRect" parent="."]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_8kpgb")
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ava7s")
+
+[node name="Txt" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(597, 175)
+texture = ExtResource("4_r0bva")
+
+[node name="Button" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 428.0
+offset_top = 338.0
+offset_right = 787.0
+offset_bottom = 485.0
+theme = ExtResource("5_rsl7s")
+script = ExtResource("6_sna0y")
+
+[node name="ScoreLabel" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 344.0
+offset_top = 354.0
+offset_right = 804.0
+offset_bottom = 468.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 50
+
+[node name="Timeup" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(563, 593)
+scale = Vector2(1.81302, 1.77368)
+texture = ExtResource("7_tavd7")
+
+[node name="Yay" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(619.5, -14)
+scale = Vector2(1.15494, 1.16547)
+texture = ExtResource("8_ofks1")
+
+[node name="girl" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(687, 565)
+scale = Vector2(1.0336, 1.03847)
+sprite_frames = SubResource("SpriteFrames_tfwve")
+autoplay = "default"
+
+[node name="Boy" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(695, 579)
+scale = Vector2(0.726237, 0.781494)
+texture = ExtResource("12_6ee5x")
+
+[node name="FinalScore" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 51.0
+offset_top = 372.0
+offset_right = 511.0
+offset_bottom = 486.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 50
+
+[node name="Home" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 76.0
+offset_top = 498.0
+offset_right = 493.0
+offset_bottom = 630.0
+theme = ExtResource("14_x2vpi")
+script = ExtResource("6_4ow3y")
+
+[node name="breakdown" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 36.0
+offset_top = 236.0
+offset_right = 538.0
+offset_bottom = 368.0
+theme = ExtResource("16_qbmpw")
+script = ExtResource("17_7dm35")
+
+[node name="Happyturtle" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1127, 564)
+rotation = -6.03535
+scale = Vector2(0.879397, 0.872902)
+texture = ExtResource("17_3aluu")
+
+[node name="Happyfish" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(845, 552)
+rotation = 0.16057
+scale = Vector2(0.615159, 0.642086)
+texture = ExtResource("18_ifdjv")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Home" to="Home" method="_on_pressed"]
+[connection signal="pressed" from="breakdown" to="breakdown" method="_on_pressed"]

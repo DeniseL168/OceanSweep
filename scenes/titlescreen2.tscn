@@ -1,0 +1,112 @@
+[gd_scene load_steps=11 format=3 uid="uid://t5tg6enf4415"]
+
+[ext_resource type="Texture2D" uid="uid://dtexdtlkeajru" path="res://assets/bg.png" id="1_0o3cy"]
+[ext_resource type="Shader" path="res://assets/scroll.gdshader" id="2_vnwf8"]
+[ext_resource type="Texture2D" uid="uid://cmwtfdbesyb58" path="res://assets/pattern.png" id="3_6va6k"]
+[ext_resource type="Theme" uid="uid://bs4ahj5hmb3py" path="res://assets/playbutton.tres" id="4_r7t0w"]
+[ext_resource type="Texture2D" uid="uid://b1tw4f0s3pjis" path="res://assets/OceanSweep1.png" id="5_vpu2c"]
+[ext_resource type="Texture2D" uid="uid://dwl6rbmyylnap" path="res://assets/OceanSweep2.png" id="6_adyc7"]
+[ext_resource type="Texture2D" uid="uid://dye2a375amobi" path="res://assets/OceanSweep3.png" id="7_2okbd"]
+
+[sub_resource type="GDScript" id="GDScript_dvpyn"]
+script/source = "extends Control
+
+func _ready():
+	AudioPlayer.play_music_level()
+	
+	
+func _on_startbutton_pressed():
+	get_tree().change_scene_to_file(\"res://scenes/chooseyourcharacter.tscn\")
+	pass # Replace with function body.
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3s8pp"]
+shader = ExtResource("2_vnwf8")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cykkm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_vpu2c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_adyc7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_vpu2c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_2okbd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.5
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="titlescreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -29.0
+offset_top = -13.0
+offset_right = 9.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_dvpyn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -72.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.830269, 0.979883, 0.961135, 1)
+
+[node name="Bg" type="Sprite2D" parent="ColorRect"]
+position = Vector2(646.499, 375.5)
+scale = Vector2(1.08124, 0.914868)
+texture = ExtResource("1_0o3cy")
+
+[node name="pattern" type="TextureRect" parent="."]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_3s8pp")
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_6va6k")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(604, 328)
+
+[node name="startbutton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 387.0
+offset_right = 736.0
+offset_bottom = 648.0
+theme = ExtResource("4_r7t0w")
+
+[node name="OceanSweep" type="AnimatedSprite2D" parent="."]
+position = Vector2(583, 276)
+scale = Vector2(1.08077, 0.941659)
+sprite_frames = SubResource("SpriteFrames_cykkm")
+autoplay = "default"
+frame_progress = 0.41312
+
+[connection signal="pressed" from="startbutton" to="." method="_on_startbutton_pressed"]

@@ -1,0 +1,332 @@
+[gd_scene load_steps=35 format=3 uid="uid://b08jwfc66jdf6"]
+
+[ext_resource type="Script" path="res://scenes/ocean/sort2.gd" id="1_5ntwe"]
+[ext_resource type="Texture2D" uid="uid://b8ocppyurqg13" path="res://assets/bgg2.png" id="1_ag5ee"]
+[ext_resource type="Texture2D" uid="uid://dnjk2vqt2wy7g" path="res://assets/trash.png" id="2_xj24f"]
+[ext_resource type="Texture2D" uid="uid://da6bnknpdvw7s" path="res://assets/trash2.png" id="4_ev8qd"]
+[ext_resource type="Texture2D" uid="uid://dgvft4phwsqbk" path="res://assets/trash3.png" id="5_k11qp"]
+[ext_resource type="Texture2D" uid="uid://dbv635h1yqcan" path="res://assets/trash4.png" id="6_ykdf1"]
+[ext_resource type="Texture2D" uid="uid://b4vf1rxscc7wx" path="res://assets/trash6.png" id="7_iy4a5"]
+[ext_resource type="Texture2D" uid="uid://d1ymvyx2x3qnl" path="res://assets/trash7.png" id="8_ltka8"]
+[ext_resource type="Script" path="res://scenes/ocean/sort.gd" id="8_ww32w"]
+[ext_resource type="Texture2D" uid="uid://bms2ceksvbv6" path="res://assets/trash9.png" id="9_4c4e6"]
+[ext_resource type="Texture2D" uid="uid://cgq8uvt5sr3hx" path="res://assets/trash8.png" id="10_n6nwy"]
+[ext_resource type="Texture2D" uid="uid://1n414h7nb452" path="res://assets/trash10.png" id="11_6pryd"]
+[ext_resource type="Texture2D" uid="uid://btpv0ivsec8yk" path="res://assets/trash11.png" id="12_omny2"]
+[ext_resource type="Texture2D" uid="uid://m8sojmss2ck1" path="res://assets/trash12.png" id="13_7di52"]
+[ext_resource type="Texture2D" uid="uid://bhrraoxhd072g" path="res://assets/trash5.png" id="14_pfrn6"]
+[ext_resource type="Texture2D" uid="uid://ctry0f5p5gn2n" path="res://assets/cigarcontain.png" id="15_k81lc"]
+[ext_resource type="Texture2D" uid="uid://dxrw6p85cdrqs" path="res://assets/plasticcontain.png" id="16_e5rii"]
+[ext_resource type="Texture2D" uid="uid://didi3hrb51qy5" path="res://assets/glasscontain.png" id="17_ubwn2"]
+[ext_resource type="Texture2D" uid="uid://dgvas00dx6g77" path="res://assets/metalcontain.png" id="18_1jci8"]
+[ext_resource type="Texture2D" uid="uid://sfa0pvep7yf2" path="res://assets/cupcontain.png" id="19_bjbtx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f0nmy"]
+radius = 228.75
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5r42h"]
+size = Vector2(198.309, 228.888)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3eu07"]
+radius = 124.006
+height = 684.127
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aypfs"]
+radius = 95.6617
+height = 387.907
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jbodk"]
+radius = 146.935
+height = 405.54
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1xc68"]
+radius = 156.603
+height = 666.266
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ij5gw"]
+radius = 166.601
+height = 535.143
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a4ppl"]
+radius = 55.6855
+height = 476.811
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0t3jg"]
+radius = 108.323
+height = 752.118
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xy78h"]
+radius = 143.842
+height = 328.254
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i58gp"]
+size = Vector2(740.948, 356.281)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yvmqr"]
+radius = 49.394
+height = 551.298
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jvx74"]
+radius = 157.468
+height = 376.173
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rkexy"]
+radius = 280.321
+height = 573.991
+
+[node name="Player" type="CharacterBody2D" groups=["dropable"]]
+script = ExtResource("1_5ntwe")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(121, 520)
+scale = Vector2(1.06235, 1.04104)
+shape = SubResource("CircleShape2D_f0nmy")
+
+[node name="Bgg2" type="Sprite2D" parent="."]
+position = Vector2(569, 341)
+scale = Vector2(0.970687, 0.833333)
+texture = ExtResource("1_ag5ee")
+
+[node name="Cigarcontain" type="Sprite2D" parent="."]
+position = Vector2(555, 336)
+scale = Vector2(0.939699, 0.959233)
+texture = ExtResource("15_k81lc")
+
+[node name="Area2D" type="Area2D" parent="Cigarcontain"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cigarcontain/Area2D"]
+position = Vector2(-330.278, -1413.04)
+shape = SubResource("RectangleShape2D_5r42h")
+
+[node name="Plasticcontain" type="Sprite2D" parent="."]
+position = Vector2(565, 300)
+scale = Vector2(0.890285, 0.971223)
+texture = ExtResource("16_e5rii")
+
+[node name="Area2D" type="Area2D" parent="Plasticcontain"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plasticcontain/Area2D"]
+position = Vector2(-79.8864, -1357.33)
+shape = SubResource("RectangleShape2D_5r42h")
+
+[node name="Glasscontain" type="Sprite2D" parent="."]
+position = Vector2(564, 331)
+scale = Vector2(0.932161, 0.992806)
+texture = ExtResource("17_ubwn2")
+
+[node name="Area2D" type="Area2D" parent="Glasscontain"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Glasscontain/Area2D"]
+position = Vector2(217.84, -1399.4)
+shape = SubResource("RectangleShape2D_5r42h")
+
+[node name="Metalcontain" type="Sprite2D" parent="."]
+position = Vector2(354, 343)
+scale = Vector2(0.931323, 0.973621)
+texture = ExtResource("18_1jci8")
+
+[node name="Area2D" type="Area2D" parent="Metalcontain"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Metalcontain/Area2D"]
+position = Vector2(762.031, -1428.69)
+shape = SubResource("RectangleShape2D_5r42h")
+
+[node name="Cupcontain" type="Sprite2D" parent="."]
+position = Vector2(788, 345)
+scale = Vector2(0.932998, 0.998801)
+texture = ExtResource("19_bjbtx")
+
+[node name="Area2D" type="Area2D" parent="Cupcontain"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cupcontain/Area2D"]
+position = Vector2(509.178, -1429.12)
+shape = SubResource("RectangleShape2D_5r42h")
+
+[node name="Trash" type="Sprite2D" parent="." groups=["moving_sprites"]]
+visible = false
+position = Vector2(602, 520)
+scale = Vector2(0.282245, 0.283573)
+texture = ExtResource("2_xj24f")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash/Area2D"]
+position = Vector2(-28, 95.214)
+shape = SubResource("CapsuleShape2D_3eu07")
+
+[node name="Trash2" type="Sprite2D" parent="." groups=["moving_sprites"]]
+visible = false
+position = Vector2(662, 525)
+scale = Vector2(0.335008, 0.401679)
+texture = ExtResource("4_ev8qd")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash2"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash2/Area2D"]
+position = Vector2(7.08594, -1385.89)
+shape = SubResource("CapsuleShape2D_aypfs")
+
+[node name="Trash3" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(602, 520)
+scale = Vector2(0.539364, 0.482014)
+texture = ExtResource("5_k11qp")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash3"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash3/Area2D"]
+position = Vector2(156.333, -1283.62)
+shape = SubResource("CapsuleShape2D_jbodk")
+
+[node name="Trash4" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(552.75, 514.75)
+scale = Vector2(0.407454, 0.311151)
+texture = ExtResource("6_ykdf1")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash4"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash4/Area2D"]
+position = Vector2(274.795, -1247.96)
+shape = SubResource("CapsuleShape2D_1xc68")
+
+[node name="Trash6" type="Sprite2D" parent="." groups=["moving_sprites"]]
+visible = false
+position = Vector2(605, 508)
+scale = Vector2(0.31742, 0.280576)
+texture = ExtResource("7_iy4a5")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash6"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash6/Area2D"]
+position = Vector2(193.099, -1283.39)
+shape = SubResource("CapsuleShape2D_ij5gw")
+
+[node name="Trash7" type="Sprite2D" parent="." groups=["moving_sprites"]]
+visible = false
+position = Vector2(638, 453)
+scale = Vector2(0.399497, 0.398082)
+texture = ExtResource("8_ltka8")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash7"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash7/Area2D"]
+position = Vector2(96.0253, -1108.31)
+shape = SubResource("CapsuleShape2D_a4ppl")
+
+[node name="Trash9" type="Sprite2D" parent="." groups=["moving_sprites"]]
+visible = false
+position = Vector2(615, 514)
+rotation = -0.410152
+scale = Vector2(0.336851, 0.348737)
+texture = ExtResource("9_4c4e6")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash9"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash9/Area2D"]
+position = Vector2(163.952, -1416.46)
+shape = SubResource("CapsuleShape2D_0t3jg")
+
+[node name="Trash8" type="Sprite2D" parent="." groups=["moving_sprites"]]
+visible = false
+position = Vector2(550.75, 543)
+scale = Vector2(0.643635, 0.640288)
+texture = ExtResource("10_n6nwy")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash8"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash8/Area2D"]
+position = Vector2(240.123, -1338.53)
+shape = SubResource("CapsuleShape2D_xy78h")
+
+[node name="Trash10" type="Sprite2D" parent="." groups=["moving_sprites"]]
+visible = false
+position = Vector2(618, 471)
+scale = Vector2(0.403685, 0.453237)
+texture = ExtResource("11_6pryd")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash10"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash10/Area2D"]
+position = Vector2(32.6958, -1239.4)
+shape = SubResource("RectangleShape2D_i58gp")
+
+[node name="Trash11" type="Sprite2D" parent="." groups=["moving_sprites"]]
+visible = false
+position = Vector2(639, 517)
+scale = Vector2(0.355946, 0.431655)
+texture = ExtResource("12_omny2")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash11"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash11/Area2D"]
+position = Vector2(76.6959, -1353.32)
+rotation = 0.303687
+shape = SubResource("CapsuleShape2D_yvmqr")
+
+[node name="Trash12" type="Sprite2D" parent="." groups=["moving_sprites"]]
+visible = false
+position = Vector2(672, 502)
+scale = Vector2(0.542714, 0.432854)
+texture = ExtResource("13_7di52")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash12"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash12/Area2D"]
+position = Vector2(47.4154, -1235.61)
+shape = SubResource("CapsuleShape2D_jvx74")
+
+[node name="Trash5" type="Sprite2D" parent="." groups=["moving_sprites"]]
+visible = false
+position = Vector2(589, 565)
+scale = Vector2(0.419843, 0.350814)
+texture = ExtResource("14_pfrn6")
+script = ExtResource("8_ww32w")
+
+[node name="Area2D" type="Area2D" parent="Trash5"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash5/Area2D"]
+position = Vector2(252.198, -1405.56)
+shape = SubResource("CapsuleShape2D_rkexy")

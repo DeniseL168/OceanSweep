@@ -1,0 +1,767 @@
+[gd_scene load_steps=40 format=3 uid="uid://6nh5lqvkml1x"]
+
+[ext_resource type="Texture2D" uid="uid://b70lk2lgxum38" path="res://assets/bgg.png" id="1_f4p5w"]
+[ext_resource type="Script" path="res://scripts/Trash.gd" id="3_3fwxn"]
+[ext_resource type="Texture2D" uid="uid://dnjk2vqt2wy7g" path="res://assets/trash.png" id="3_4ctbr"]
+[ext_resource type="Texture2D" uid="uid://da6bnknpdvw7s" path="res://assets/trash2.png" id="4_lb38p"]
+[ext_resource type="Texture2D" uid="uid://dgvft4phwsqbk" path="res://assets/trash3.png" id="5_eebs5"]
+[ext_resource type="Texture2D" uid="uid://dbv635h1yqcan" path="res://assets/trash4.png" id="6_hfqck"]
+[ext_resource type="Texture2D" uid="uid://bhrraoxhd072g" path="res://assets/trash5.png" id="7_27av7"]
+[ext_resource type="Texture2D" uid="uid://b4vf1rxscc7wx" path="res://assets/trash6.png" id="8_e8lpu"]
+[ext_resource type="Texture2D" uid="uid://d1ymvyx2x3qnl" path="res://assets/trash7.png" id="9_h5tis"]
+[ext_resource type="Texture2D" uid="uid://cgq8uvt5sr3hx" path="res://assets/trash8.png" id="10_speft"]
+[ext_resource type="Texture2D" uid="uid://bms2ceksvbv6" path="res://assets/trash9.png" id="11_8s03u"]
+[ext_resource type="Texture2D" uid="uid://1n414h7nb452" path="res://assets/trash10.png" id="12_6012d"]
+[ext_resource type="Texture2D" uid="uid://btpv0ivsec8yk" path="res://assets/trash11.png" id="13_ejmxn"]
+[ext_resource type="Texture2D" uid="uid://m8sojmss2ck1" path="res://assets/trash12.png" id="14_fk2in"]
+[ext_resource type="Texture2D" uid="uid://bkr74rdasnao8" path="res://assets/Trash13.png" id="15_7oafs"]
+[ext_resource type="Texture2D" uid="uid://dr365jrs3xg56" path="res://assets/fish.png" id="15_ajyg3"]
+[ext_resource type="Script" path="res://scripts/Fish.gd" id="16_xp2nd"]
+[ext_resource type="Script" path="res://scripts/Hook.gd" id="17_1d705"]
+[ext_resource type="Texture2D" uid="uid://gaiyqckiq5ob" path="res://assets/turtle.png" id="20_ernnm"]
+[ext_resource type="Script" path="res://scripts/fish.gd" id="21_2l7ux"]
+[ext_resource type="Texture2D" uid="uid://b2v56kgpmk72r" path="res://assets/hook.png" id="26_a55nt"]
+
+[sub_resource type="GDScript" id="GDScript_2hg7x"]
+script/source = "extends Node
+
+@onready var score_label = $ScoreLabel
+@onready var timer_label = $timer
+
+var time_left = 30
+# Track each Trash2 node's previous visibility state
+var trash2_visibility := {}
+var trash_visibility := {}  
+var trash3_visibility := {}
+var trash4_visibility := {}
+var trash5_visibility := {}  
+var trash6_visibility := {}
+var trash7_visibility := {}
+var trash8_visibility := {}  
+var trash9_visibility := {}
+var trash10_visibility := {}
+var trash11_visibility := {}  
+var trash12_visibility := {}
+var trash13_visibility := {}
+var fish_visibility := {}
+var turtle_visibility := {}
+
+func _ready():
+	await get_tree().process_frame  # Wait one frame to ensure get_tree() is ready
+	set_process(true)
+
+
+func _process(delta):
+	# Update score
+	score_label.text = \"Score: \" + str(global.score)
+
+	# Countdown logic
+	if time_left > 0:
+		time_left -= delta
+		timer_label.text = \"Time Left: \" + str(int(time_left))
+	else:
+		global.cigar2 = global.cigar
+		global.bottle2 = global.bottle
+		global.paperbag2 = global.paperbag
+		global.jug2 = global.jug
+		global.greenbag2 = global.greenbag
+		global.foamcup2 = global.foamcup
+		global.fork2 = global.fork
+		global.plasticbag2 = global.plasticbag
+		global.glass2 = global.glass
+		global.pinkbag2 = global.pinkbag
+		global.straw2 = global.straw
+		global.wrapper2 = global.wrapper
+		global.can2 = global.can
+		global.fish2 = global.fish
+		global.turtle2 = global.turtle
+		timer_label.text = \"Time's up!\"
+		global.pause = 3
+		get_tree().change_scene_to_file(\"res://scenes/pause.tscn\")
+
+	# Check visibility changes
+	check_trash2_visibility_changes()
+	check_trash_visibility_changes()
+	check_trash3_visibility_changes()
+	check_trash4_visibility_changes()
+	check_trash5_visibility_changes()
+	check_trash6_visibility_changes()
+	check_trash7_visibility_changes()
+	check_trash8_visibility_changes()
+	check_trash9_visibility_changes()
+	check_trash10_visibility_changes()
+	check_trash11_visibility_changes()
+	check_trash12_visibility_changes()
+	check_trash13_visibility_changes()
+	check_fish_visibility_changes()
+	check_turtle_visibility_changes()
+
+func check_trash2_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive(root)
+
+func check_visibility_recursive(node: Node):
+	if node.name == \"Trash2\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash2_visibility.has(id):
+			was_visible = trash2_visibility[id]
+		if was_visible and not currently_visible:
+			global.cigar += 1
+		trash2_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive(child)
+		
+func check_trash_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive2(root)
+
+func check_visibility_recursive2(node: Node):
+	if node.name == \"Trash\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash_visibility.has(id):
+			was_visible = trash_visibility[id]
+		if was_visible and not currently_visible:
+			global.bottle += 1
+		trash_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive2(child)
+
+func check_trash3_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive3(root)
+
+func check_visibility_recursive3(node: Node):
+	if node.name == \"Trash3\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash3_visibility.has(id):
+			was_visible = trash3_visibility[id]
+		if was_visible and not currently_visible:
+			global.paperbag += 1
+		trash3_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive3(child)
+
+func check_trash4_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive4(root)
+
+func check_visibility_recursive4(node: Node):
+	if node.name == \"Trash4\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash4_visibility.has(id):
+			was_visible = trash4_visibility[id]
+		if was_visible and not currently_visible:
+			global.jug += 1
+		trash4_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive4(child)
+
+func check_trash5_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive5(root)
+
+func check_visibility_recursive5(node: Node):
+	if node.name == \"Trash5\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash5_visibility.has(id):
+			was_visible = trash5_visibility[id]
+		if was_visible and not currently_visible:
+			global.greenbag += 1
+		trash5_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive5(child)
+
+func check_trash6_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive6(root)
+
+func check_visibility_recursive6(node: Node):
+	if node.name == \"Trash6\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash6_visibility.has(id):
+			was_visible = trash6_visibility[id]
+		if was_visible and not currently_visible:
+			global.foamcup += 1
+		trash6_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive6(child)
+		
+func check_trash7_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive7(root)
+
+func check_visibility_recursive7(node: Node):
+	if node.name == \"Trash7\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash7_visibility.has(id):
+			was_visible = trash7_visibility[id]
+		if was_visible and not currently_visible:
+			global.fork += 1
+		trash7_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive7(child)
+		
+func check_trash8_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive8(root)
+
+func check_visibility_recursive8(node: Node):
+	if node.name == \"Trash8\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash8_visibility.has(id):
+			was_visible = trash8_visibility[id]
+		if was_visible and not currently_visible:
+			global.plasticbag += 1
+		trash8_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive8(child)
+
+func check_trash9_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive9(root)
+
+func check_visibility_recursive9(node: Node):
+	if node.name == \"Trash9\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash9_visibility.has(id):
+			was_visible = trash9_visibility[id]
+		if was_visible and not currently_visible:
+			global.glass += 1
+		trash9_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive9(child)
+
+func check_trash10_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive10(root)
+
+func check_visibility_recursive10(node: Node):
+	if node.name == \"Trash10\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash10_visibility.has(id):
+			was_visible = trash10_visibility[id]
+		if was_visible and not currently_visible:
+			global.pinkbag += 1
+		trash10_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive10(child)
+
+func check_trash11_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive11(root)
+
+func check_visibility_recursive11(node: Node):
+	if node.name == \"Trash11\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash11_visibility.has(id):
+			was_visible = trash11_visibility[id]
+		if was_visible and not currently_visible:
+			global.straw += 1
+		trash11_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive11(child)
+		
+func check_trash12_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive12(root)
+
+func check_visibility_recursive12(node: Node):
+	if node.name == \"Trash12\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash12_visibility.has(id):
+			was_visible = trash12_visibility[id]
+		if was_visible and not currently_visible:
+			global.wrapper += 1
+		trash12_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive12(child)
+		
+func check_trash13_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursive13(root)
+
+func check_visibility_recursive13(node: Node):
+	if node.name == \"Trash13\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if trash13_visibility.has(id):
+			was_visible = trash13_visibility[id]
+		if was_visible and not currently_visible:
+			global.can += 1
+		trash13_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursive13(child)
+func check_fish_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursivefish(root)
+
+func check_visibility_recursivefish(node: Node):
+	if node.name == \"Fish\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if fish_visibility.has(id):
+			was_visible = fish_visibility[id]
+		if was_visible and not currently_visible:
+			global.fish += 1
+		fish_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursivefish(child)
+func check_turtle_visibility_changes():
+	if get_tree() == null:
+		return
+	var root = get_tree().get_root()
+	if root == null:
+		return
+	check_visibility_recursiveturtle(root)
+
+func check_visibility_recursiveturtle(node: Node):
+	if node.name == \"Turtle\" and node is Sprite2D:
+		var id = node.get_instance_id()
+		var currently_visible = node.visible
+		var was_visible = true 
+
+		if turtle_visibility.has(id):
+			was_visible = turtle_visibility[id]
+		if was_visible and not currently_visible:
+			global.turtle += 1
+		turtle_visibility[id] = currently_visible
+	
+	for child in node.get_children():
+		check_visibility_recursiveturtle(child)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x083r"]
+radius = 228.75
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ee5jg"]
+radius = 124.006
+height = 684.127
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d7t7i"]
+radius = 95.6617
+height = 387.907
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qrflr"]
+radius = 242.532
+height = 564.229
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j3yh1"]
+radius = 240.205
+height = 1093.42
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nokhq"]
+radius = 280.321
+height = 573.991
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sfjpo"]
+radius = 166.601
+height = 535.143
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vsvv6"]
+radius = 55.6855
+height = 476.811
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vx52w"]
+radius = 158.581
+height = 474.121
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_314bk"]
+radius = 108.323
+height = 752.118
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ggmls"]
+size = Vector2(740.948, 356.281)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hw66a"]
+radius = 49.394
+height = 551.298
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0wuhu"]
+radius = 157.468
+height = 376.173
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r77vg"]
+radius = 110.046
+height = 538.456
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_auqka"]
+radius = 153.851
+height = 313.196
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2xmkt"]
+radius = 82.251
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pad60"]
+radius = 490.181
+height = 980.363
+
+[node name="Player" type="CharacterBody2D" groups=["dropable"]]
+script = SubResource("GDScript_2hg7x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(577, 415)
+scale = Vector2(1.06235, 1.04104)
+shape = SubResource("CircleShape2D_x083r")
+
+[node name="Bgg" type="Sprite2D" parent="."]
+position = Vector2(619, 413.75)
+scale = Vector2(1.11893, 0.991007)
+texture = ExtResource("1_f4p5w")
+
+[node name="Trash" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(81, 511)
+scale = Vector2(0.282245, 0.283573)
+texture = ExtResource("3_4ctbr")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash/Area2D"]
+position = Vector2(-10.6291, 77.5814)
+shape = SubResource("CapsuleShape2D_ee5jg")
+
+[node name="Trash2" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(145, 117)
+scale = Vector2(0.335008, 0.401679)
+texture = ExtResource("4_lb38p")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash2"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash2/Area2D"]
+position = Vector2(10.6291, -1385.89)
+shape = SubResource("CapsuleShape2D_d7t7i")
+
+[node name="Trash3" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(637, 502)
+scale = Vector2(0.539364, 0.482014)
+texture = ExtResource("5_eebs5")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash3"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash3/Area2D"]
+position = Vector2(118.922, -1292.44)
+shape = SubResource("CapsuleShape2D_qrflr")
+
+[node name="Trash4" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(828, 471)
+scale = Vector2(0.444724, 0.370504)
+texture = ExtResource("6_hfqck")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash4"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash4/Area2D"]
+position = Vector2(266.788, -1305.3)
+shape = SubResource("CapsuleShape2D_j3yh1")
+
+[node name="Trash5" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(909, 163)
+scale = Vector2(0.419179, 0.42446)
+texture = ExtResource("7_27av7")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash5"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash5/Area2D"]
+position = Vector2(289.049, -1496.2)
+shape = SubResource("CapsuleShape2D_nokhq")
+
+[node name="Trash6" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(880, 264)
+scale = Vector2(0.31742, 0.280576)
+texture = ExtResource("8_e8lpu")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash6"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash6/Area2D"]
+position = Vector2(193.099, -1278.35)
+shape = SubResource("CapsuleShape2D_sfjpo")
+
+[node name="Trash7" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(756, 158)
+scale = Vector2(0.399497, 0.398082)
+texture = ExtResource("9_h5tis")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash7"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash7/Area2D"]
+position = Vector2(90.0835, -1126.1)
+shape = SubResource("CapsuleShape2D_vsvv6")
+
+[node name="Trash8" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(357, 141)
+scale = Vector2(0.711055, 0.717026)
+texture = ExtResource("10_speft")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash8"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash8/Area2D"]
+position = Vector2(241.777, -1375.58)
+shape = SubResource("CapsuleShape2D_vx52w")
+
+[node name="Trash9" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(93, 293)
+rotation = -0.410152
+scale = Vector2(0.336851, 0.348737)
+texture = ExtResource("11_8s03u")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash9"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash9/Area2D"]
+position = Vector2(178.704, -1404.64)
+shape = SubResource("CapsuleShape2D_314bk")
+
+[node name="Trash10" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(340, 400)
+scale = Vector2(0.403685, 0.453237)
+texture = ExtResource("12_6012d")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash10"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash10/Area2D"]
+position = Vector2(50.3373, -1233.15)
+shape = SubResource("RectangleShape2D_ggmls")
+
+[node name="Trash11" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(262, 260)
+scale = Vector2(0.355946, 0.431655)
+texture = ExtResource("13_ejmxn")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash11"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash11/Area2D"]
+position = Vector2(86.7, -1353.32)
+rotation = 0.303687
+shape = SubResource("CapsuleShape2D_hw66a")
+
+[node name="Trash12" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(1121, 255)
+scale = Vector2(0.542714, 0.432854)
+texture = ExtResource("14_fk2in")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash12"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash12/Area2D"]
+position = Vector2(60.5377, -1251.97)
+shape = SubResource("CapsuleShape2D_0wuhu")
+
+[node name="Trash13" type="Sprite2D" parent="." groups=["moving_sprites"]]
+position = Vector2(636, 112.25)
+scale = Vector2(0.274707, 0.305156)
+texture = ExtResource("15_7oafs")
+script = ExtResource("3_3fwxn")
+
+[node name="Area2D" type="Area2D" parent="Trash13"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash13/Area2D"]
+position = Vector2(196.508, -1339.51)
+shape = SubResource("CapsuleShape2D_r77vg")
+
+[node name="timer" type="Label" parent="."]
+offset_left = 839.0
+offset_top = 12.0
+offset_right = 1149.0
+offset_bottom = 91.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 50
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_right = 234.0
+offset_bottom = 89.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 50
+
+[node name="Fish" type="Sprite2D" parent="."]
+position = Vector2(301, 588)
+scale = Vector2(0.490369, 0.515588)
+texture = ExtResource("15_ajyg3")
+script = ExtResource("16_xp2nd")
+
+[node name="Area2D" type="Area2D" parent="Fish"]
+position = Vector2(-191.04, 980.884)
+scale = Vector2(0.8425, 0.70597)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fish/Area2D"]
+position = Vector2(137.195, -1430.62)
+shape = SubResource("CapsuleShape2D_auqka")
+
+[node name="Hook" type="Node2D" parent="."]
+script = ExtResource("17_1d705")
+
+[node name="Sprite2D" type="Sprite2D" parent="Hook"]
+position = Vector2(582, -131)
+rotation = -4.71239
+scale = Vector2(0.827052, 1.02518)
+texture = ExtResource("26_a55nt")
+offset = Vector2(-0.78, 0)
+
+[node name="HookArea2D" type="Area2D" parent="Hook"]
+position = Vector2(580, 91)
+rotation = 1.5708
+scale = Vector2(0.827052, 1.02518)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hook/HookArea2D"]
+position = Vector2(252.705, 4.87644)
+shape = SubResource("CircleShape2D_2xmkt")
+debug_color = Color(0.868509, 0.000528861, 0.853993, 0.42)
+
+[node name="Turtle" type="Sprite2D" parent="."]
+position = Vector2(1130, 488)
+scale = Vector2(0.440536, 0.496103)
+texture = ExtResource("20_ernnm")
+script = ExtResource("21_2l7ux")
+
+[node name="Area2D" type="Area2D" parent="Turtle"]
+position = Vector2(-702.052, 1313.16)
+scale = Vector2(0.657582, 0.473089)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Turtle/Area2D"]
+position = Vector2(1164.28, -2873.71)
+shape = SubResource("CapsuleShape2D_pad60")

@@ -1,0 +1,103 @@
+[gd_scene load_steps=10 format=3 uid="uid://cdcb3e1k64hto"]
+
+[ext_resource type="Texture2D" uid="uid://cek54o8mvn52b" path="res://assets/fishing.png" id="1_8xau7"]
+[ext_resource type="Texture2D" uid="uid://64tpqfsqjef8" path="res://assets/fishgirl.png" id="2_se8ks"]
+[ext_resource type="Texture2D" uid="uid://cbp3geuwsgsew" path="res://assets/click2.png" id="4_hgd06"]
+[ext_resource type="Texture2D" uid="uid://bruelvrvra5rf" path="res://assets/fishgirl2.png" id="5_8hhd5"]
+[ext_resource type="Texture2D" uid="uid://drbecwewwum4m" path="res://assets/Fishboy.png" id="5_851o2"]
+[ext_resource type="Texture2D" uid="uid://ddqw7xdikf4ga" path="res://assets/Fishboy2.png" id="6_1gvop"]
+[ext_resource type="Texture2D" uid="uid://befcnx85b616t" path="res://assets/click3.png" id="7_kib2d"]
+
+[sub_resource type="GDScript" id="GDScript_2hg7x"]
+script/source = "extends Node2D
+
+@onready var fishgirl = get_node(\"Fishgirl\")
+@onready var fishgirl2 = get_node(\"Fishgirl2\")
+@onready var fishboy2 = get_node(\"Fishboy2\")
+@onready var fishboy = get_node(\"Fishboy\")
+
+var clicked := false
+func _ready():
+	if global.gender > 0:
+		fishgirl.visible = true
+	else:
+		fishboy.visible = true
+	await get_tree().create_timer(1.0).timeout
+	$Click3.visible = true
+		
+func _input(event):
+	if clicked:
+		return
+
+	if global.gender > 0:
+		fishgirl.visible = true
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			fishgirl.visible = false
+			fishgirl2.visible = true
+			clicked = true
+			await get_tree().create_timer(1.0).timeout
+			global.pause += 1
+			get_tree().change_scene_to_file(\"res://scenes/pause.tscn\")
+	else:
+		fishboy.visible = true
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			fishboy2.visible = true
+			fishboy.visible = false
+			clicked = true
+			await get_tree().create_timer(1.0).timeout
+			global.pause += 1
+			get_tree().change_scene_to_file(\"res://scenes/pause.tscn\")
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x083r"]
+radius = 228.75
+
+[node name="Player" type="CharacterBody2D" groups=["dropable"]]
+script = SubResource("GDScript_2hg7x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(577, 415)
+scale = Vector2(1.06235, 1.04104)
+shape = SubResource("CircleShape2D_x083r")
+
+[node name="Fishing" type="Sprite2D" parent="."]
+position = Vector2(582, 350)
+scale = Vector2(1.13149, 0.846523)
+texture = ExtResource("1_8xau7")
+
+[node name="Fishboy2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(561, 384)
+scale = Vector2(0.661851, 0.669065)
+texture = ExtResource("6_1gvop")
+
+[node name="Fishboy" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(561, 384)
+scale = Vector2(0.661851, 0.669065)
+texture = ExtResource("5_851o2")
+
+[node name="Fishgirl" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(545, 393)
+scale = Vector2(0.624791, 0.616307)
+texture = ExtResource("2_se8ks")
+
+[node name="Click2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(547, 319)
+scale = Vector2(1.1876, 1.21583)
+texture = ExtResource("4_hgd06")
+
+[node name="Fishgirl2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(545, 393)
+scale = Vector2(0.632, 0.616)
+texture = ExtResource("5_8hhd5")
+
+[node name="Click3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(957, 464)
+rotation = 0.322886
+scale = Vector2(0.715243, 0.696643)
+texture = ExtResource("7_kib2d")

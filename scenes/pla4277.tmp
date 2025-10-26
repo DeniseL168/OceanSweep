@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3 uid="uid://bu21fa1bxpe7v"]
+
+[ext_resource type="Texture2D" uid="uid://ct235t0kql0mu" path="res://assets/doctorsroom.png" id="1_clko0"]
+[ext_resource type="Texture2D" uid="uid://bwcrrle6od2gw" path="res://assets/patient1.png" id="1_wfdru"]
+[ext_resource type="Texture2D" uid="uid://brxhp3tda4qd2" path="res://assets/patient1a.png" id="2_cgxcw"]
+[ext_resource type="Texture2D" uid="uid://0e72po0l6txo" path="res://assets/patient1c.png" id="3_2q13x"]
+[ext_resource type="Texture2D" uid="uid://db8phai5qehs0" path="res://assets/patient1b.png" id="4_ye76q"]
+[ext_resource type="Texture2D" uid="uid://65ahsjg4rxe8" path="res://assets/table.png" id="6_u64n3"]
+[ext_resource type="PackedScene" uid="uid://b4m50vloqxc6r" path="res://scenes/heart.tscn" id="7_jgspg"]
+[ext_resource type="PackedScene" uid="uid://m6nq7k1px58h" path="res://scenes/platform.tscn" id="8_xwqb1"]
+
+[sub_resource type="GDScript" id="GDScript_2hg7x"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_syu75"]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": ExtResource("1_wfdru")
+}, {
+"duration": 0.9,
+"texture": ExtResource("2_cgxcw")
+}, {
+"duration": 0.9,
+"texture": ExtResource("3_2q13x")
+}, {
+"duration": 0.9,
+"texture": ExtResource("4_ye76q")
+}, {
+"duration": 0.9,
+"texture": ExtResource("3_2q13x")
+}, {
+"duration": 0.9,
+"texture": ExtResource("2_cgxcw")
+}, {
+"duration": 0.9,
+"texture": ExtResource("3_2q13x")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x083r"]
+radius = 228.75
+
+[node name="Player" type="CharacterBody2D" groups=["dropable"]]
+script = SubResource("GDScript_2hg7x")
+
+[node name="Doctorsroom" type="Sprite2D" parent="."]
+position = Vector2(17, 245)
+scale = Vector2(1.95017, 1.7572)
+texture = ExtResource("1_clko0")
+
+[node name="Camera2D" type="Camera2D" parent="Doctorsroom"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(10, 300)
+scale = Vector2(1.33393, 1.27269)
+sprite_frames = SubResource("SpriteFrames_syu75")
+autoplay = "default"
+frame_progress = 0.289167
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-13, 532)
+scale = Vector2(1.06235, 1.04104)
+shape = SubResource("CircleShape2D_x083r")
+
+[node name="table" type="Sprite2D" parent="."]
+position = Vector2(26, 175)
+scale = Vector2(1.97069, 1.90468)
+texture = ExtResource("6_u64n3")
+
+[node name="Heart" parent="." instance=ExtResource("7_jgspg")]
+position = Vector2(-435, 600)
+
+[node name="Platform" parent="." instance=ExtResource("8_xwqb1")]
+position = Vector2(109, 401)

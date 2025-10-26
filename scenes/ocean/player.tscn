@@ -1,0 +1,99 @@
+[gd_scene load_steps=13 format=3 uid="uid://bu21fa1bxpe7v"]
+
+[ext_resource type="Texture2D" uid="uid://c0qklqq7fbrx8" path="res://assets/beach.png" id="1_0owua"]
+[ext_resource type="Texture2D" uid="uid://c7rk7m0kyyjfn" path="res://assets/pushingboat2.png" id="3_6nfxn"]
+[ext_resource type="Texture2D" uid="uid://roai68uqbn2a" path="res://assets/pushingboat1.png" id="4_0ktcw"]
+[ext_resource type="Script" path="res://scripts/boatgirl.gd" id="5_524dl"]
+[ext_resource type="Texture2D" uid="uid://smhnqf58wtjv" path="res://assets/pushingboat3.png" id="5_fbvim"]
+[ext_resource type="Texture2D" uid="uid://csfy75u7js0j1" path="res://assets/push.png" id="6_1fv0y"]
+[ext_resource type="Texture2D" uid="uid://bg2g0pga8k6n4" path="res://assets/click.png" id="6_e08j1"]
+[ext_resource type="Texture2D" uid="uid://dkmp8apl6cutg" path="res://assets/boat1.png" id="7_g3igd"]
+[ext_resource type="Script" path="res://scripts/boat1.gd" id="8_5bjdp"]
+
+[sub_resource type="GDScript" id="GDScript_2hg7x"]
+script/source = "extends Node2D
+
+@onready var boatgirl = get_node(\"boatgirl\")
+@onready var boat1 = get_node(\"boat1\")
+
+func _ready():
+	if global.gender > 0:
+		boatgirl.visible = true
+		boat1.visible = false
+	else:
+		boatgirl.visible = false
+		boat1.visible = true
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f0nmy"]
+radius = 228.75
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_syu75"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_6nfxn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0ktcw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_fbvim")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0ktcw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Player" type="CharacterBody2D" groups=["dropable"]]
+script = SubResource("GDScript_2hg7x")
+
+[node name="Beach" type="Sprite2D" parent="."]
+position = Vector2(623, 346)
+scale = Vector2(1.08626, 0.83693)
+texture = ExtResource("1_0owua")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(121, 520)
+scale = Vector2(1.06235, 1.04104)
+shape = SubResource("CircleShape2D_f0nmy")
+
+[node name="boatgirl" type="AnimatedSprite2D" parent="."]
+visible = false
+texture_filter = 2
+texture_repeat = 3
+position = Vector2(280, 519.773)
+scale = Vector2(0.618204, 0.577392)
+sprite_frames = SubResource("SpriteFrames_syu75")
+autoplay = "default"
+frame_progress = 0.22266
+script = ExtResource("5_524dl")
+
+[node name="Push" type="Sprite2D" parent="boatgirl"]
+position = Vector2(-562.259, 7.14673)
+rotation = -0.186337
+scale = Vector2(0.556819, 0.80279)
+skew = 0.077549
+texture = ExtResource("6_1fv0y")
+
+[node name="Click" type="Sprite2D" parent="."]
+position = Vector2(551, 297)
+scale = Vector2(1.11055, 1.1235)
+texture = ExtResource("6_e08j1")
+
+[node name="boat1" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(286, 508)
+scale = Vector2(0.614112, 0.580186)
+texture = ExtResource("7_g3igd")
+script = ExtResource("8_5bjdp")
+
+[node name="Push" type="Sprite2D" parent="boat1"]
+position = Vector2(-586.212, 34.4717)
+rotation = -0.073881
+scale = Vector2(0.686305, 1.08874)
+skew = 0.00791311
+texture = ExtResource("6_1fv0y")

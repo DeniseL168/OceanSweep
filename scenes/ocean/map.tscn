@@ -1,0 +1,220 @@
+[gd_scene load_steps=20 format=3 uid="uid://dacfwp7ra0utu"]
+
+[ext_resource type="Texture2D" uid="uid://g0dqhdqbn8r7" path="res://assets/map.png" id="1_ooyw4"]
+[ext_resource type="Theme" uid="uid://belpa2bk2mqxi" path="res://assets/star.tres" id="2_7lcuj"]
+[ext_resource type="Script" path="res://scripts/star.gd" id="3_vnesq"]
+[ext_resource type="Script" path="res://scripts/star2.gd" id="4_d50uo"]
+[ext_resource type="Script" path="res://scripts/star4.gd" id="6_kgn4c"]
+[ext_resource type="Script" path="res://scripts/star5.gd" id="7_70jfi"]
+[ext_resource type="Script" path="res://scripts/star8.gd" id="7_k65mw"]
+[ext_resource type="Script" path="res://scripts/star6.gd" id="8_w4rdk"]
+[ext_resource type="Script" path="res://scripts/star7.gd" id="9_aic3t"]
+[ext_resource type="Texture2D" uid="uid://ygw2gk4hnvb4" path="res://assets/white.png" id="10_p58lq"]
+[ext_resource type="Texture2D" uid="uid://n4bw15va457y" path="res://assets/beach4.png" id="10_tmxka"]
+[ext_resource type="Texture2D" uid="uid://bm7f6gw1lmn7h" path="res://assets/beach7.png" id="11_hwdka"]
+[ext_resource type="Texture2D" uid="uid://6hofghv88mvy" path="res://assets/beach6.png" id="12_jy3lx"]
+[ext_resource type="Texture2D" uid="uid://b80kcj0o5irqv" path="res://assets/beach5.png" id="13_uabhu"]
+[ext_resource type="Texture2D" uid="uid://ciqm5a5j3omim" path="res://assets/beach3.png" id="14_6qrla"]
+[ext_resource type="Texture2D" uid="uid://ddqvre0bn7hdk" path="res://assets/beach1.png" id="15_jtsd5"]
+[ext_resource type="Texture2D" uid="uid://cfmnrltokq054" path="res://assets/beach2.png" id="16_xjpbx"]
+[ext_resource type="Theme" uid="uid://dr7u6fx7ckgm8" path="res://assets/ok.tres" id="17_gypcd"]
+[ext_resource type="Script" path="res://scripts/Button9.gd" id="18_fsi8u"]
+
+[node name="Map" type="Node2D"]
+
+[node name="Map" type="Sprite2D" parent="."]
+position = Vector2(572, 333.5)
+scale = Vector2(1, 0.991607)
+texture = ExtResource("1_ooyw4")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 315.0
+offset_top = 331.0
+offset_right = 377.0
+offset_bottom = 385.0
+theme = ExtResource("2_7lcuj")
+script = ExtResource("3_vnesq")
+
+[node name="Button2" type="Button" parent="."]
+offset_left = 481.0
+offset_top = 393.0
+offset_right = 543.0
+offset_bottom = 447.0
+theme = ExtResource("2_7lcuj")
+script = ExtResource("4_d50uo")
+
+[node name="Button4" type="Button" parent="."]
+offset_left = 580.0
+offset_top = 461.0
+offset_right = 642.0
+offset_bottom = 515.0
+theme = ExtResource("2_7lcuj")
+script = ExtResource("6_kgn4c")
+
+[node name="Button5" type="Button" parent="."]
+offset_left = 627.0
+offset_top = 486.0
+offset_right = 689.0
+offset_bottom = 540.0
+theme = ExtResource("2_7lcuj")
+script = ExtResource("7_70jfi")
+
+[node name="Button7" type="Button" parent="."]
+offset_left = 696.0
+offset_top = 554.0
+offset_right = 758.0
+offset_bottom = 608.0
+theme = ExtResource("2_7lcuj")
+script = ExtResource("7_k65mw")
+
+[node name="Button3" type="Button" parent="."]
+offset_left = 531.0
+offset_top = 429.0
+offset_right = 593.0
+offset_bottom = 483.0
+theme = ExtResource("2_7lcuj")
+script = ExtResource("8_w4rdk")
+
+[node name="Button8" type="Button" parent="."]
+offset_left = 660.0
+offset_top = 521.0
+offset_right = 722.0
+offset_bottom = 575.0
+theme = ExtResource("2_7lcuj")
+script = ExtResource("9_aic3t")
+
+[node name="Beach8" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(584, 277)
+scale = Vector2(0.884422, 0.880096)
+texture = ExtResource("10_p58lq")
+
+[node name="Beach1" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(584, 277)
+scale = Vector2(0.884422, 0.880096)
+texture = ExtResource("10_tmxka")
+
+[node name="LinkButton" type="LinkButton" parent="Beach1"]
+offset_left = -118.722
+offset_top = 11.3623
+offset_right = 228.278
+offset_bottom = 60.3623
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_font_sizes/font_size = 35
+text = "Link: Heal the Ocean"
+uri = "https://www.healtheocean.org/beach-cleanups-program"
+
+[node name="Beach2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(584, 277)
+scale = Vector2(0.884422, 0.880096)
+texture = ExtResource("11_hwdka")
+
+[node name="LinkButton" type="LinkButton" parent="Beach2"]
+offset_left = -113.068
+offset_top = 24.9973
+offset_right = 233.932
+offset_bottom = 73.9973
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_font_sizes/font_size = 35
+text = "Link: SurfRider LA"
+uri = "https://la.surfrider.org/programs/beach-cleanups"
+
+[node name="Beach3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(584, 277)
+scale = Vector2(0.884422, 0.880096)
+texture = ExtResource("12_jy3lx")
+
+[node name="LinkButton" type="LinkButton" parent="Beach3"]
+offset_left = -133.421
+offset_top = 14.7711
+offset_right = 213.579
+offset_bottom = 63.7711
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_font_sizes/font_size = 35
+text = "Link: SMC's Coastal Cleanup"
+uri = "https://www.smc.edu/community/sustainability/coastal-cleanup.php"
+
+[node name="Beach4" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(584, 277)
+scale = Vector2(0.884422, 0.880096)
+texture = ExtResource("13_uabhu")
+
+[node name="LinkButton" type="LinkButton" parent="Beach4"]
+offset_left = -98.3694
+offset_top = 19.316
+offset_right = 248.631
+offset_bottom = 68.316
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_font_sizes/font_size = 35
+text = "Link: Ocean Blue Project"
+uri = "https://oceanblueproject.org/"
+
+[node name="Beach5" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(584, 277)
+scale = Vector2(0.884422, 0.880096)
+texture = ExtResource("14_6qrla")
+
+[node name="LinkButton" type="LinkButton" parent="Beach5"]
+offset_left = -107.415
+offset_top = 12.4986
+offset_right = 239.585
+offset_bottom = 61.4986
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_font_sizes/font_size = 35
+text = "Link: OC's CoastKeeper"
+uri = "https://www.coastkeeper.org/cleanup-oc/"
+
+[node name="Beach6" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(584, 277)
+scale = Vector2(0.884422, 0.880096)
+texture = ExtResource("15_jtsd5")
+
+[node name="LinkButton" type="LinkButton" parent="Beach6"]
+offset_left = -64.449
+offset_top = 14.7711
+offset_right = 282.551
+offset_bottom = 63.7711
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_font_sizes/font_size = 35
+text = "Link: Make a Splash..."
+uri = "https://www.newportbeachca.gov/government/departments/public-works/ocean-water-quality/make-a-splash-pick-up-trash"
+
+[node name="Beach7" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(584, 277)
+scale = Vector2(0.884422, 0.880096)
+texture = ExtResource("16_xjpbx")
+
+[node name="LinkButton" type="LinkButton" parent="Beach7"]
+offset_left = -87.0626
+offset_top = 6.81738
+offset_right = 259.937
+offset_bottom = 55.8174
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_font_sizes/font_size = 31
+text = "Link: Laguna Ocean Foundation"
+uri = "https://www.lagunaoceanfoundation.org/beach-cleanups"
+
+[node name="Button9" type="Button" parent="."]
+visible = false
+offset_left = 356.0
+offset_top = 507.0
+offset_right = 768.0
+offset_bottom = 648.0
+theme = ExtResource("17_gypcd")
+script = ExtResource("18_fsi8u")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]
+[connection signal="pressed" from="Button4" to="Button4" method="_on_pressed"]
+[connection signal="pressed" from="Button5" to="Button5" method="_on_pressed"]
+[connection signal="pressed" from="Button7" to="Button7" method="_on_pressed"]
+[connection signal="pressed" from="Button3" to="Button3" method="_on_pressed"]
+[connection signal="pressed" from="Button8" to="Button8" method="_on_pressed"]
+[connection signal="pressed" from="Button9" to="Button9" method="_on_pressed"]
